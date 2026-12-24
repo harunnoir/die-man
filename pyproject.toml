@@ -1,0 +1,25 @@
+[project]
+name = "pac-man"
+version = "0.1.0"
+description = "Recreate the famous arcade game Pac-man!"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mlx==2.2"]
+
+[dependency-groups]
+dev = ["flake8", "mypy"]
+
+[tool.uv.sources]
+# The Ubuntu build of 42's MiniLibX.
+mlx = { path = "vendor/mlx/ubuntu/mlx-2.2-py3-none-any.whl" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pac_man"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[[tool.mypy.overrides]]
+module = "mlx"
+ignore_missing_imports = true
